@@ -1,0 +1,11 @@
+# Install into an environment with a tested CUDA-enabled torch already present.
+# CPU validation used Python 3.12 and torch 2.11.0. Keep the same stack across resumes.
+torch-geometric==2.7.0
+numpy==1.26.4
+scipy==1.12.0
+scikit-learn==1.7.2
+h5py==3.11.0
+networkx==3.6.1
+pandas==2.2.2
+matplotlib==3.8.4
+pytest==8.4.2

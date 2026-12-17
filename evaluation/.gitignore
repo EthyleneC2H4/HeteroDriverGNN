@@ -1,0 +1,9 @@
+!run_server.sh
+/results/
+/runs/
+/mirror/
+/replayed/
+/attribution/inputs/
+/attribution/results/
+/attribution/summary/
+*.pt
