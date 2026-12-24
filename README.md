@@ -2,17 +2,20 @@
 
 HeteroDriverGNN studies how a feature-wise gate changes cancer gene rankings on six protein interaction networks. The gate combines a graph-convolution output with its difference from the layer input. The model then integrates network copies of each gene. The 64 inputs summarize mutation frequency, methylation, expression and copy-number alterations in 16 tumour types.
 
+## Check the experiment files
+
+Run this integrity check from the repository root with Python 3.12. It uses only the standard library and needs no GPU or data download.
+
+```console
+$ python3 evaluation/replay.py
+Verified 10 files, 2 x 2,983 test keys, 210 jobs and all code hashes.
+```
+
+The script checks file integrity, uniqueness and coverage of representative gene keys, the code listed in the protocol and the [210 planned jobs](evaluation/plan/jobs.csv). Model fitting and statistical replay are separate steps. The [reproduction guide](evaluation/README.md) covers both, including data limitations and checkpoint recovery.
+
 ## Repeated evaluation
 
-Use [evaluation](evaluation/README.md) for the repeated, stratified analysis. Every method uses the same [ten stored partitions](evaluation/splits_v1/manifest.json) and three initialization seeds. The [job grid](evaluation/plan/jobs.csv) records the split hash for every fit. The comparison includes a reconstructed baseline, five extensions and a separate implementation of the published EMGNN architecture.
-
-Run the integrity check with Python 3.12 from the repository root.
-
-~~~sh
-python3 evaluation/replay.py
-~~~
-
-This check needs no GPU, data download or external Python package. It verifies the split files, uniqueness and coverage of the representative gene keys, the training and analysis code listed in the protocol, and the 210 planned jobs. See the [reproduction instructions](evaluation/README.md) for statistical replay, full training requirements, checkpoint recovery and data limitations.
+Each method uses the same [ten stored partitions](evaluation/splits_v1/manifest.json) and three initialization seeds. The job grid records the split hash for each fit. The comparison includes a reconstructed baseline, five extensions and a separate implementation of the published EMGNN architecture.
 
 The primary endpoint is average precision. Comparisons first average matched seed differences within a fold. The analysis uses ten fold means, a repeated-cross-validation variance correction and Holm adjustment across the five extensions. The published architecture provides a descriptive comparison. The experiment measures recovery of existing annotations on a shared graph. Prospective biological validation would require independent evidence.
 
