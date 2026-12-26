@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="336" viewBox="0 0 916 336" role="img" aria-labelledby="title desc">
+<title id="title">Dynamic gate versus three comparators</title>
+<desc id="desc">Mean paired differences in average precision with individual 95% intervals. The comparison with the reconstruction belongs to the five primary tests. Two follow-up controls use a separate Holm adjustment.</desc>
+<rect x="0" y="0" width="916" height="336" rx="16" fill="#F5F8FB"/>
+<text x="26" y="38" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#17263A">Dynamic gate minus comparator</text>
+<text x="890" y="37" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#495D75">Mean AP difference  ·  Individual 95% intervals</text>
+<line x1="26" y1="57" x2="890" y2="57" stroke="#CBD8E4" stroke-width="1"/>
+<line x1="228" y1="93" x2="228" y2="273" stroke="#D6DFEA" stroke-width="1"/>
+<text x="228" y="295" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#495D75">-0.01</text>
+<line x1="332.25" y1="93" x2="332.25" y2="273" stroke="#6A7C92" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="332.25" y="295" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#495D75">0</text>
+<line x1="436.5" y1="93" x2="436.5" y2="273" stroke="#D6DFEA" stroke-width="1"/>
+<text x="436.5" y="295" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#495D75">0.01</text>
+<line x1="540.75" y1="93" x2="540.75" y2="273" stroke="#D6DFEA" stroke-width="1"/>
+<text x="540.75" y="295" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#495D75">0.02</text>
+<line x1="645" y1="93" x2="645" y2="273" stroke="#D6DFEA" stroke-width="1"/>
+<text x="645" y="295" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#495D75">0.03</text>
+<text x="758" y="85" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#495D75">Difference</text>
+<text x="887" y="85" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#495D75">Holm p</text>
+<text x="26" y="86" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#276590">Primary comparison</text>
+<text x="26" y="172" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#685295">Follow-up controls</text>
+<text x="26" y="122" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#17263A">Reconstruction</text>
+<line x1="287.013" y1="115" x2="511.479" y2="115" stroke="#266C9B" stroke-width="3"/>
+<line x1="287.013" y1="109" x2="287.013" y2="121" stroke="#266C9B" stroke-width="2"/>
+<line x1="511.479" y1="109" x2="511.479" y2="121" stroke="#266C9B" stroke-width="2"/>
+<circle cx="399.246" cy="115" r="6" fill="#266C9B" stroke="#F5F8FB" stroke-width="2"/>
+<text x="754" y="121" font-family="Menlo,Consolas,monospace" font-size="18" font-weight="500" text-anchor="end" fill="#266C9B">+0.0064</text>
+<text x="884" y="121" font-family="Menlo,Consolas,monospace" font-size="18" font-weight="500" text-anchor="end" fill="#17263A">0.4761</text>
+<text x="26" y="209" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#17263A">Ungated additive</text>
+<line x1="387.124" y1="202" x2="629.156" y2="202" stroke="#7053A0" stroke-width="3"/>
+<line x1="387.124" y1="196" x2="387.124" y2="208" stroke="#7053A0" stroke-width="2"/>
+<line x1="629.156" y1="196" x2="629.156" y2="208" stroke="#7053A0" stroke-width="2"/>
+<circle cx="508.14" cy="202" r="6" fill="#7053A0" stroke="#F5F8FB" stroke-width="2"/>
+<text x="754" y="208" font-family="Menlo,Consolas,monospace" font-size="18" font-weight="500" text-anchor="end" fill="#7053A0">+0.0169</text>
+<text x="884" y="208" font-family="Menlo,Consolas,monospace" font-size="18" font-weight="500" text-anchor="end" fill="#17263A">0.0188</text>
+<text x="26" y="257" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#17263A">Static channel gate</text>
+<line x1="341.406" y1="250" x2="480.805" y2="250" stroke="#7053A0" stroke-width="3"/>
+<line x1="341.406" y1="244" x2="341.406" y2="256" stroke="#7053A0" stroke-width="2"/>
+<line x1="480.805" y1="244" x2="480.805" y2="256" stroke="#7053A0" stroke-width="2"/>
+<circle cx="411.106" cy="250" r="6" fill="#7053A0" stroke="#F5F8FB" stroke-width="2"/>
+<text x="754" y="256" font-family="Menlo,Consolas,monospace" font-size="18" font-weight="500" text-anchor="end" fill="#7053A0">+0.0076</text>
+<text x="884" y="256" font-family="Menlo,Consolas,monospace" font-size="18" font-weight="500" text-anchor="end" fill="#17263A">0.0307</text>
+<text x="26" y="322" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#495D75">The primary and follow-up comparisons use separate Holm adjustments.</text>
+</svg>

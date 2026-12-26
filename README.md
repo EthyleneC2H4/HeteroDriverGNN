@@ -1,6 +1,13 @@
 # HeteroDriverGNN
 
+[Verify the files](#check-the-experiment-files) · [Results](#repeated-evaluation) · [Control protocol](controls/PROTOCOL.md) · [Data guide](results/repeated/README.md)
+
 HeteroDriverGNN studies how a feature-wise gate changes cancer gene rankings across six protein interaction networks. Each node mixes a graph-convolution output with its difference from the layer input before integration across networks. The 64 inputs describe mutation frequency, methylation, expression and copy-number alterations in 16 tumour types.
+
+
+[![A shared graph convolution and feature-wise gate combine the six interaction networks before classification.](architecture.png)](architecture.png)
+
+**Study design**　2,983 labelled CPDB genes · 10 matched partitions · 210 initial fits · 60 follow-up control fits
 
 ## Check the experiment files
 
@@ -28,11 +35,18 @@ Two repeats of stratified five-fold cross-validation covered 2,983 labelled CPDB
 
 Cross-network attention had the highest [mean average precision (AP)](results/repeated/metrics/summary.csv) at 0.8234. The dynamic gate scored 0.8190. In the [five primary comparisons](results/repeated/metrics/contrasts.csv) against the reconstruction, no extension showed a significant AP increase after Holm adjustment. The tested focal-loss configuration reduced AP.
 
+[![Mean AP differences against reconstruction, additive and static controls were +0.0064, +0.0169 and +0.0076. The first interval crosses zero.](docs/assets/ap-contrasts.svg)](docs/assets/ap-contrasts.svg)
+
+<details>
+<summary>Estimates, intervals, fold counts and adjusted p values</summary>
+
 | Comparator | Mean AP | Gate minus comparator | Individual 95% interval | Folds favouring gate | Holm-adjusted p |
 |---|---:|---:|---:|---:|---:|
 | [Reconstruction](results/repeated/metrics/contrasts.csv) | 0.8125 | +0.0064 | −0.0043 to +0.0172 | 7/10 | 0.4761 |
 | [Ungated additive model](results/repeated/controls/control_contrasts.csv) | 0.8021 | +0.0169 | +0.0053 to +0.0285 | 10/10 | 0.0188 |
 | [Static channel gate](results/repeated/controls/control_contrasts.csv) | 0.8114 | +0.0076 | +0.0009 to +0.0142 | 9/10 | 0.0307 |
+
+</details>
 
 Differences use unrounded AP values. The first row uses the five primary tests. The last two use a separate two-test adjustment. Including four other extensions in a [six-comparison sensitivity analysis](results/repeated/controls/six_contrasts.csv) gave adjusted p values of 0.0470 for the additive model and 0.1229 for the static gate. The additive model matched the gate's 49,864 parameters, but their [median selected epochs](results/repeated/controls/control_summary.csv) differed substantially. The static gate had fewer parameters. These comparisons leave uncertainty about the contribution of node-specific mixing.
 
