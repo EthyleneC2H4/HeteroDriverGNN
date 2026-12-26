@@ -1,5 +1,22 @@
 # Result Provenance Index
 
+## Repeated evaluation and trained controls
+
+The [repeated study](repeated/README.md) uses two repeats of five folds, with three seeds per fold. The [initial plan](../evaluation/plan/protocol.json) covers seven methods. The [secondary plan](../controls/plan/formal/protocol.json) adds two controls. The [ten fixed assignments](../evaluation/splits_v1/manifest.json) are common to all nine methods. The initial and secondary tests have separate multiplicity adjustments.
+
+| Question | Deposited evidence |
+|---|---|
+| How do the five extensions compare with the reconstruction? | [210 fit records](repeated/metrics/runs.csv), [primary tests](repeated/metrics/contrasts.csv), [variance sensitivity](repeated/metrics/sensitivity.csv) |
+| How does the gate compare with separate control models? | [60 additional fits](repeated/controls/control_runs.csv), [fold pairs](repeated/controls/control_folds.csv), [two](repeated/controls/control_contrasts.csv) and [six](repeated/controls/six_contrasts.csv) comparisons |
+| Do local disagreement or the attribution reference matter? | [Label mixing](repeated/diagnostics/network_homophily_summary.csv), [interventions](repeated/gate/intervention_summary.csv), [interactions](repeated/controls/control_interactions.csv), [reference checks](repeated/attribution/reference_pairs.csv) |
+| What changes after reloading the models on CPU? | [270 reload records](repeated/audit/cpu_all.csv) and [AP test sensitivity](repeated/audit/cpu_comparisons.csv) |
+
+Full training archives, model weights and processed matrices remain outside this repository. The [integrity and statistical checks](../verify_study.py) operate on the public files.
+
+## Historical development results
+
+The remaining entries describe the earlier experiments. Changes in supervision and identifier grouping limit comparisons with the repeated study. The two generations of estimates are kept separate.
+
 > Audit date: 2026-06-14  
 > Status: Final scoped evidence index. Existing numerical results are legacy
 > unless explicitly labelled as fixed-split results.
@@ -56,9 +73,9 @@ seeds 72, 1, and 2.
 | P4_graphmae | 3 | 0.80017 | 0.007524 | 0.91553 | -0.001753 | 0.74277 | 0.93337 |
 | P5_focal_loss | 3 | 0.76077 | 0.004456 | 0.89047 | -0.041153 | 9.04e-05 | 0.01343 |
 
-## Requirements for New Results
+## Historical record-keeping requirements
 
-Every new core run must retain:
+The original protocol called for retaining the following records locally.
 
 - the exact command and parsed arguments;
 - Git commit and dirty-state flag;
@@ -68,18 +85,4 @@ Every new core run must retain:
 - per-seed metrics and model parameter count;
 - raw log and prediction file.
 
-New fixed-split results, if ever run as future work, should be added below this
-section rather than replacing legacy rows.
-
-## Optional Fixed-Split Results
-
-No fixed-split reruns have been generated. They are outside the final required
-scope as of 2026-06-25.
-
-## Optional CPU Analyses Pending Data
-
-`scripts/compute_network_homophily.py` can compute network-level and
-class-specific homophily from the EMOGI HDF5 files. The files were not present in
-the local workspace on 2026-06-25, so no homophily CSV was generated. Direct
-dataset-level homophily measurements are therefore not part of the completed
-evidence package.
+The original records above remain available for historical comparison.

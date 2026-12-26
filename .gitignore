@@ -43,3 +43,20 @@ LaTeX/*.synctex.gz
 !experiments/run_parallel.sh
 !experiments/run_parallel2.sh
 !experiments/run_remaining.sh
+
+# Local fits, restored weights, diagnostic work arrays and private input maps
+*.pt
+*.pth
+*.ckpt
+*.hdf5
+*.safetensors
+.pytest_cache/
+/controls/runs/
+/controls/mirror/
+/controls/replayed/
+/controls/audit/private/
+/controls/audit/results/
+/evaluation/diagnostics/work/
+/evaluation/diagnostics/tables/
+/evaluation/splits_v1/identifier_groups.csv
+/*_PRIVATE_Recovery_*.zip

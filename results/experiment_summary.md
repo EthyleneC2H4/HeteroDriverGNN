@@ -1,5 +1,7 @@
 # Experiment Results Summary
 
+This file describes the earlier development experiments. The subsequent [repeated evaluation](repeated/README.md) reports the common partitions, 270 fits and updated uncertainty estimates.
+
 All server experiments run on **RTX 5090** (CUDA 12.8, sm_120), seed=72, Adam optimizer.  
 Platform: Ubuntu, PyTorch 2.7, PyG 2.7.  
 Local CPU runs (M1 initial): Apple M-series, `--no_cuda`.

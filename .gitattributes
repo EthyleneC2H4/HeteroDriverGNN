@@ -1,0 +1,6 @@
+# Exact byte comparisons for the sealed protocols and derived study tables.
+evaluation/** text eol=lf
+controls/** text eol=lf
+controls/plan/*/jobs.csv -text whitespace=cr-at-eol
+results/repeated/** text eol=lf
+results/repeated/**/*.csv -text whitespace=cr-at-eol

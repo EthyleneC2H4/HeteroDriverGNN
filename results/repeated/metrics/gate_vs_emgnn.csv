@@ -1,0 +1,2 @@
+method,reference,positive_folds,delta_ap,delta_auroc,delta_precision20,delta_hits20
+gate,emgnn,8,0.00668900687533929,0.004777515879348186,0.006666666666666668,0.1333333333333333

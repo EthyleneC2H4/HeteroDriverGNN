@@ -1,6 +1,6 @@
 # Reproducing the repeated CPDB analysis
 
-Run commands from this directory. The publication tables can be checked separately from model fitting.
+Run these commands from the evaluation directory. This guide covers the original seven methods. For the full 270 fits see the [additional controls](../controls/README.md) and [derived results](../results/repeated/README.md). The original training source and protocol are unchanged.
 
 ## 1. Verify the deposited experiment
 
@@ -18,11 +18,11 @@ python3 replay.py
 
 ## 2. Replay the statistical tables
 
-For Python 3.12 install the statistical dependencies below. Supply the unedited 210-row runs.csv from the supplementary data. The script validates job identities, partition digests, counts and metrics before rebuilding seven CSV tables. It requires neither a GPU nor the original HDF5 files.
+For Python 3.12 install the statistical dependencies below. Use the deposited [210-row run table](../results/repeated/metrics/runs.csv). The script validates job identities, partition digests, counts and metrics before rebuilding seven CSV tables. It requires neither a GPU nor the original HDF5 files.
 
 ~~~sh
 python3 -m pip install numpy==1.26.4 scipy==1.12.0 scikit-learn==1.7.2
-python3 replay.py /path/to/Data/metrics/runs.csv --out replayed
+python3 replay.py ../results/repeated/metrics/runs.csv --out replayed
 ~~~
 
 Average precision uses recall increments, without trapezoidal interpolation. Compute extension minus baseline at fixed split and seed, then average seeds within each fold. For the ten means use sample variance times (1/10 + 1/4) for the variance of the grand mean. Use a two-sided t reference with nine degrees of freedom. Holm adjustment covers the five planned AP contrasts. Individual intervals are unadjusted for multiplicity. The secondary correction uses the mean held-out/training size ratio. The EMGNN comparison and other endpoints are descriptive. A repeated split on this transductive graph is an internal test. It cannot measure prospective performance.
@@ -30,7 +30,7 @@ Average precision uses recall increments, without trapezoidal interpolation. Com
 If verified per-job archives are available, add the following option. It checks test key order, scores, labels, cutoff ties and hit counts. The exploratory outputs report membership changes between methods at matched seeds and between all three seed pairs within methods. These summaries use the same test records multiple times.
 
 ~~~sh
-python3 replay.py /path/to/Data/metrics/runs.csv --done runs/formal/done --out replayed
+python3 replay.py ../results/repeated/metrics/runs.csv --done runs/formal/done --out replayed
 ~~~
 
 ## 3. Train with the original inputs
@@ -59,6 +59,6 @@ The receiver needs rsync and an SSH alias with a verified host key and key authe
 
 ## 4. Attribution and provenance
 
-[attribute.py](attribution/attribute.py) computes gene-wise integrated gradients for three historical gated checkpoints. [summarize.py](attribution/summarize.py) checks the target by feature grid, ranks the mean normalized profiles and compares reference choices. The analysis uses the archived training indices at each checkpoint. The negative reference includes only indexed training negatives. Unindexed genes have no role in either mean. The original checkpoint weights, target mapping and legacy attribution files are required under attribution/inputs for a new integration. Aggregate profiles accompany the study. New cross-validation checkpoints are a different population of models.
+[attribute.py](attribution/attribute.py) computes gene-wise integrated gradients for three historical gated checkpoints. [summarize.py](attribution/summarize.py) checks the target by feature grid, ranks the mean normalized profiles and compares reference choices. The analysis uses the archived training indices at each checkpoint. The negative reference includes only indexed training negatives. Unindexed genes have no role in either mean. The original checkpoint weights, target mapping and legacy attribution files are required under attribution/inputs for a new integration. The [aggregate profiles](../results/repeated/attribution/mean_profiles.csv) accompany this code. The [diagnostic guide](diagnostics/README.md) describes the frozen-gate experiments and the retrospective groups. New cross-validation checkpoints are a different population of models.
 
 The [reference model](reference/model.py) is an adaptation of the [EMGNN source](https://github.com/zhanglab-aim/EMGNN/blob/4e03998505dda9b4334b2b85c380e599c9dd42cf/model.py). The header identifies the changes. Its [GPLv3 license](reference/LICENSE) is included. The benchmark loader follows the earlier project implementation. Upstream software and data retain their respective terms. OpenAI Codex assisted with the code, verification and documentation.
